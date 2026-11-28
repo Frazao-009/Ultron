@@ -7,14 +7,20 @@ import java.awt.Color;
 public class Ultron extends AdvancedRobot
 {
     private int turnos_depois_visao = 2;
-	Double Aleatorio = Utils.getRandom().nextDouble();
-
+	
+   	int nCont = 0;
 	public void run() {
 		setColors(Color.gray,Color.red,Color.red);  
 
 	//Serve para "deslinkar" o radar do resto do tanque
-	setAdjustRadarForRobotTurn(true);
+	setAdjustGunForRobotTurn(true);
+    setAdjustRadarForRobotTurn(true);
+     setAdjustRadarForGunTurn(true);
+
 	while(true){
+		
+	 
+      Movimento();
 		//Ativa a busca por alvos se não encontrar um alvo por muito tempo
 	 	if (turnos_depois_visao > 1) {
                 	setTurnRadarRightRadians(Double.POSITIVE_INFINITY);
@@ -57,11 +63,32 @@ public class Ultron extends AdvancedRobot
 	setFire(ForcaTiro);
 	}
 
+	public void Movimento(){
+
+      Double Aleatorio = Utils.getRandom().nextDouble();
+
+		if (nCont < 30){
+		setAhead( 100 +(Aleatorio * 100));
+		setTurnRight( 100 +(Aleatorio * 180));
+	     }
+		else{
+            setBack(Aleatorio * 100);	 
+			setTurnLeft( 100 +(Aleatorio * 180));
+		    }
+	     nCont++;
+	      if (nCont  > 60 ) {
+           nCont = 0;
+		}
+	}
 	
 
 	public void onHitByBullet(HitByBulletEvent e) {
-		setBack(Aleatorio * 100);
+		setBack(100);
 	}
+
+
+
+	
 	
 
 	public void onHitWall(HitWallEvent e) {
