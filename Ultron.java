@@ -1,12 +1,14 @@
 package Ultron;
 import robocode.*;
 import robocode.util.Utils;
+import java.util.Random;
 import java.awt.Color;
 
 public class Ultron extends AdvancedRobot
 {
     private int turnos_depois_visao = 2;
-	
+	Double Aleatorio = Utils.getRandom().nextDouble();
+
 	public void run() {
 		setColors(Color.gray,Color.red,Color.red);  
 
@@ -58,7 +60,7 @@ public class Ultron extends AdvancedRobot
 	
 
 	public void onHitByBullet(HitByBulletEvent e) {
-		setBack(75);
+		setBack(Aleatorio * 100);
 	}
 	
 
