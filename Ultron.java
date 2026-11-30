@@ -7,8 +7,8 @@ import java.awt.Color;
 public class Ultron extends AdvancedRobot
 {
     private int turnos_depois_visao = 2;
-	
    	int nCont = 0;
+	
 	public void run() {
 		setColors(Color.gray,Color.red,Color.red);  
 
