@@ -1,18 +1,37 @@
 package Ultron;
 import robocode.*;
 import robocode.util.Utils;
+import java.util.Random;
 import java.awt.Color;
 
 public class Ultron extends AdvancedRobot
 {
     private int turnos_depois_visao = 2;
+   	int nCont = 0;
 	
 	public void run() {
 		setColors(Color.gray,Color.red,Color.red);  
 
 	//Serve para "deslinkar" o radar do resto do tanque
 	setAdjustRadarForRobotTurn(true);
+
 	while(true){
+		//cascs
+	
+	 Double Aleatorio = Utils.getRandom().nextDouble();
+	
+		if (nCont < 4){
+		setAhead(Aleatorio * 100);
+		setTurnRight(Aleatorio * 100);
+	     }
+		else{
+            setBack(Aleatorio * 100);	 
+		    }
+	     nCont++;
+	      if (nCont  > 8 ) {
+           nCont = 0;
+		}
+
 		//Ativa a busca por alvos se não encontrar um alvo por muito tempo
 	 	if (turnos_depois_visao > 1) {
                 	setTurnRadarRightRadians(Double.POSITIVE_INFINITY);
@@ -58,8 +77,10 @@ public class Ultron extends AdvancedRobot
 	
 
 	public void onHitByBullet(HitByBulletEvent e) {
-		setBack(75);
+		setBack(100);
 	}
+
+	
 	
 
 	public void onHitWall(HitWallEvent e) {
