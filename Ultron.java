@@ -12,17 +12,16 @@ public class Ultron extends AdvancedRobot
 	public void run() {
 		setColors(Color.gray,Color.red,Color.red);  
 
-	//Serve para "deslinkar" o radar do corpo , a arma do corpo e o radar da arma  
-     setAdjustRadarForRobotTurn(true);
-     setAdjustGunForRobotTurn(true);
-     setAdjustRadarForGunTurn(true);
+	//Serve para "deslinkar" o radar do resto do tanque
+	setAdjustRadarForRobotTurn(true);
+
 	while(true){
 		//cascs
 	
 	 Double Aleatorio = Utils.getRandom().nextDouble();
 	
 	 // testado com 10 e 20 .Resultado o robo não se move de maneira eficiente ele se move pouco
-		if (nCont < 20){
+		if (nCont < 30){
 		setAhead(Aleatorio * 100);
 		setTurnRight(Aleatorio * 100);
 	     }
@@ -30,7 +29,7 @@ public class Ultron extends AdvancedRobot
             setBack(Aleatorio * 100);	 
 		    }
 	     nCont++;
-	      if (nCont  > 40) {
+	      if (nCont  > 60) {
            nCont = 0;
 		}
 
