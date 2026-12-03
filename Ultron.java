@@ -16,12 +16,12 @@ public class Ultron extends AdvancedRobot
 	setAdjustRadarForRobotTurn(true);
 
 	while(true){
-		//cascs
+		
 	
 	 Double Aleatorio = Utils.getRandom().nextDouble();
 	
-	 // testado com 10 e 20 .Resultado o robo não se move de maneira eficiente ele se move pouco
-		if (nCont < 30){
+	 // testado com 10 e 20 e 30 .Resultado o robo não se move de maneira eficiente ele se move pouco
+		if (nCont < 20){
 		setAhead(Aleatorio * 100);
 		setTurnRight(Aleatorio * 100);
 	     }
@@ -29,7 +29,7 @@ public class Ultron extends AdvancedRobot
             setBack(Aleatorio * 100);	 
 		    }
 	     nCont++;
-	      if (nCont  > 60) {
+	      if (nCont  > 40) {
            nCont = 0;
 		}
 
