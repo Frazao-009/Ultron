@@ -20,7 +20,7 @@ public class Ultron extends AdvancedRobot
 	
 	 Double Aleatorio = Utils.getRandom().nextDouble();
 	
-	 // testado com 10 e 20 e 30 .Resultado o robo não se move de maneira eficiente ele se move pouco
+	 // testado com 10 e 20 e 30 .Resultado o robo não se move de maneira eficiente com nem 10 e 30 mas com 20 ele é eficiente
 		if (nCont < 20){
 		setAhead(Aleatorio * 100);
 		setTurnRight(Aleatorio * 100);
